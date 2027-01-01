@@ -53,7 +53,7 @@ def card(lines, a=1.0):
 
 def video(dst):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(F), "-i", "-",
-        "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30", str(dst)], stdin=subprocess.PIPE)
+        "-c:v", "libx264", "-crf", "26", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30", str(dst)], stdin=subprocess.PIPE)
     k = 0
     def put(a, burst=0.0):
         nonlocal k; p.stdin.write(vhs(a, k, np.random.default_rng(k), burst).tobytes()); k += 1
